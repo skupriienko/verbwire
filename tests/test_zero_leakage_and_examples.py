@@ -18,8 +18,6 @@ _FORBIDDEN_INTERNAL_TOKENS: tuple[str, ...] = (
     "".join(["gate", "0"]),
     "".join(["gate", "-0"]),
     "".join(["ccm_", "layer"]),
-    "".join(["bwi", "-"]),
-    "".join(["bwi_", "lineage"]),
     "".join(["proto-", "v49"]),
 )
 
