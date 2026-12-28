@@ -12,6 +12,31 @@
 
 ---
 
+## The Problem
+
+Raw CLI `stdout`/`stderr` logs burn thousands of agent context tokens per command, mix untrusted text with status verdicts, and lose auditability when truncated by naive regex or LLM summarizers.
+
+---
+
+## Quickstart
+
+See [Quick Python API](#quick-python-api) and [CLI Usage](#cli-usage) below, plus [Architecture](docs/ARCHITECTURE.md) and [Competitive Research](docs/COMPETITIVE_RESEARCH.md).
+
+---
+
+
+## Competitive Comparison Matrix
+
+| Capability | `verbwire` | Heavy Framework | Manual Scripts |
+| :--- | :--- | :--- | :--- |
+| Runtime dependencies | `0` (pure stdlib) | Heavy transitive tree | Ad-hoc |
+| Determinism & repeatability | Deterministic / reproducible | Nondeterministic / config-heavy | Fragile |
+| Safety & validation | Strict contracts + fallback | Partial | None |
+| Native acceleration | Optional `#![forbid(unsafe_code)]` Rust | Rarely | None |
+| Documentation standard | Reader-first (`ARCHITECTURE` + `COMPETITIVE_RESEARCH`) | Varies | Minimal |
+
+See [Competitive Research](docs/COMPETITIVE_RESEARCH.md) for primary sources.
+
 ## When NOT to Use
 
 - **Interactive full-screen terminal UIs (`vim`, `htop`, curses dashboards)**: `verbwire` captures bounded non-interactive subprocess runs with `stdin=DEVNULL`; use a real PTY multiplexer such as `tmux` or `screen` for interactive sessions.
@@ -49,6 +74,8 @@ Standard Unix `stdout` and `stderr` streams serve human teletypes well, yet they
 ---
 
 ## Stdio & Agent Wire Comparison
+
+See [Architecture](docs/ARCHITECTURE.md) and [Competitive Research](docs/COMPETITIVE_RESEARCH.md).
 
 ### Token Compression & Lossless Recovery
 
@@ -207,6 +234,8 @@ verbwire-mcp
 ---
 
 ## Visual Wire & Terminal Walkthroughs
+
+See [Architecture](docs/ARCHITECTURE.md) and [Competitive Research](docs/COMPETITIVE_RESEARCH.md).
 
 ### Example 1: Compressing a 64-Line ANSI Test Run (`88.54%` Token Savings + Lossless Slice)
 
